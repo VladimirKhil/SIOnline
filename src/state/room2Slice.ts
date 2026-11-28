@@ -88,6 +88,7 @@ export interface Room2State {
 
 	roundsNames: string[];
 	timers: Timers;
+	pressTimerRunId: number;
 
 	theme: {
 		name: string;
@@ -178,6 +179,7 @@ const initialState: Room2State = {
 	},
 
 	roundsNames: [],
+	pressTimerRunId: 0,
 
 	timers: {
 		round: {
@@ -950,6 +952,7 @@ export const room2Slice = createSlice({
 					break;
 				case 1:
 					state.timers.press = updateTimer(state.timers.press);
+					state.pressTimerRunId += 1;
 					break;
 				case 2:
 					state.timers.decision = updateTimer(state.timers.decision);

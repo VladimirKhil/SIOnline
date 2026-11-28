@@ -6,6 +6,7 @@ import { useAppSelector } from '../../../state/hooks';
 
 import './TableBorder.css';
 
+/** Controls whether the answering timer border is displayed around the content. */
 interface TableBorderProps {
 	canTry: boolean;
 	children: React.ReactNode;
@@ -18,6 +19,7 @@ const mapStateToProps = (state: State) => ({
 export function TableBorder(props: TableBorderProps) {
 	const theme = useAppSelector(state => state.settings.theme);
 	const pressTimer = useAppSelector(state => state.room2.timers.press);
+	const pressTimerRunId = useAppSelector(state => state.room2.pressTimerRunId);
 	const isTimerRunning = props.canTry && isRunning(pressTimer);
 	const animatingClass = isTimerRunning ? ' animate' : '';
 	const shrinkingClass = (isTimerRunning || pressTimer.value > 0) ? ' shrinking' : '';
@@ -43,12 +45,12 @@ export function TableBorder(props: TableBorderProps) {
 		<div className="tableBorder tableBorderCentered">
 			{props.children}
 			{props.canTry ? (
-				<>
+				<React.Fragment key={pressTimerRunId}>
 					<div className={`topBorder${animatingClass}${shrinkingClass}`} style={styleHorizontal} />
 					<div className={`rightBorder${animatingClass}${shrinkingClass}`} style={styleVertical} />
 					<div className={`bottomBorder${animatingClass}${shrinkingClass}`} style={styleHorizontal} />
 					<div className={`leftBorder${animatingClass}${shrinkingClass}`} style={styleVertical} />
-				</>
+				</React.Fragment>
 			) : null}
 		</div>
 	);
