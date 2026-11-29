@@ -205,16 +205,20 @@ export function GameInfoView(props: GameInfoViewProps): JSX.Element {
 	};
 
 	const validateAndJoin = (role: Role) => {
-		const nameToUse = useAuth && authName ? authName : userName;
-		const validationError = validateLoginName(nameToUse);
+		const isAuthName = useAuth && !!authName;
+		const nameToUse = isAuthName ? authName : userName;
 
-		if (validationError) {
-			appDispatch(userErrorChanged(validationError));
-			return;
+		if (!isAuthName) {
+			const validationError = validateLoginName(nameToUse);
+
+			if (validationError) {
+				appDispatch(userErrorChanged(validationError));
+				return;
+			}
 		}
 
 		const authMode = useAuth ? AuthorizationMode.Account : AuthorizationMode.None;
-		props.onJoin(game.HostUri, game.GameID, nameToUse.trim(), role, appDispatch, authMode);
+		props.onJoin(game.HostUri, game.GameID, isAuthName ? nameToUse : nameToUse.trim(), role, appDispatch, authMode);
 	};
 
 	// Check if join buttons should be disabled due to validation

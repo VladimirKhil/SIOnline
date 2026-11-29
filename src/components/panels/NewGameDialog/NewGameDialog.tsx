@@ -102,7 +102,9 @@ export function NewGameDialog(props: NewGameDialogProps) {
 	const authorizationMode = useAuth ? AuthorizationMode.Account : AuthorizationMode.None;
 
 	const onCreate = () => {
-		if (!useAuth) {
+		const isAuthName = useAuth && !!authName;
+
+		if (!isAuthName) {
 			const validationError = validateLoginName(selectedUserName);
 
 			if (validationError) {
@@ -111,7 +113,7 @@ export function NewGameDialog(props: NewGameDialogProps) {
 			}
 		}
 
-		props.onCreate(props.isSingleGame, appDispatch, selectedUserName.trim(), authorizationMode);
+		props.onCreate(props.isSingleGame, appDispatch, isAuthName ? selectedUserName : selectedUserName.trim(), authorizationMode);
 	};
 
 	function getContent(): React.ReactNode {

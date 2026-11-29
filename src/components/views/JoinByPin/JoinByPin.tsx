@@ -26,18 +26,22 @@ export default function JoinByPin(): JSX.Element {
 	const [useAuth, setUseAuth] = React.useState(!!authName);
 
 	const onJoinByPin = () => {
-		const validationError = validateLoginName(userName);
+		const isAuthName = useAuth && !!authName;
+		const nameToUse = isAuthName ? authName : userName;
 
-		if (validationError) {
-			appDispatch(userErrorChanged(validationError));
-			return;
+		if (!isAuthName) {
+			const validationError = validateLoginName(nameToUse);
+
+			if (validationError) {
+				appDispatch(userErrorChanged(validationError));
+				return;
+			}
 		}
 
 		const authMode = useAuth ? AuthorizationMode.Account : AuthorizationMode.None;
-		const nameToUse = useAuth && authName ? authName : userName;
 
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
-		appDispatch(onlineActionCreators.joinByPin(pin, nameToUse.trim(), Role.Player, appDispatch, authMode) as any);
+		appDispatch(onlineActionCreators.joinByPin(pin, isAuthName ? nameToUse : nameToUse.trim(), Role.Player, appDispatch, authMode) as any);
 	};
 
 	const onKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -62,7 +66,7 @@ export default function JoinByPin(): JSX.Element {
 	};
 
 	// Check if join button should be disabled
-	const isJoinDisabled = () => online.joinGameProgress || validateLoginName(userName) !== null;
+	const isJoinDisabled = () => online.joinGameProgress || (!useAuth && validateLoginName(userName) !== null);
 
 	return <Dialog className='enterPin' title={localization.joinByPin} onClose={() => window.history.back()}>
 		<div className='enterPinBody'>

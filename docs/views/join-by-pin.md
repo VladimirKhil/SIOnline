@@ -18,8 +18,9 @@ This screen appears when the user clicks **Join by PIN** on the [Main Menu](main
 
 ## Validation
 
-- The **Name** field is validated by `validateLoginName`; the Join button is disabled if validation fails.
-- The name is trimmed on blur.
+- A manually entered **Name** is validated by `validateLoginName`; the Join button is disabled if validation fails.
+- When using the authenticated account name, the app does not validate or trim that name.
+- A manually entered name is trimmed on blur.
 - The Join button is also disabled while `online.joinGameProgress` is `true`.
 
 ## Actions Available
