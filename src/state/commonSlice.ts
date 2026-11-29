@@ -85,7 +85,8 @@ export const commonSlice = createSlice({
 		},
 		serverInfoChanged: (
 			state: CommonState,
-			action: PayloadAction<{ serverName: string, serverLicense: string, maxPackageSizeMb: number, siHosts: Record<string, string> }>) => {
+			action: PayloadAction<{ serverName: string, serverLicense: string, maxPackageSizeMb: number, siHosts: Record<string, string> }>
+		) => {
 			state.serverName = action.payload.serverName;
 			state.serverLicense = action.payload.serverLicense;
 			state.maxPackageSizeMb = action.payload.maxPackageSizeMb;

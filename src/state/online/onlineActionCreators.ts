@@ -685,23 +685,25 @@ const createNewGame: ActionCreator<ThunkAction<void, State, DataContext, Action>
 				computerAccounts: []
 			};
 
-			// Alternative: use the v2 settings contract.
-			//const result = await dataContext.gameClient.runGame2Async(runGameRequest2);
-			const result = await dataContext.gameClient.runGameAsync({
-				gameSettings: gameSettings,
-				packageInfo: packageInfo,
-				computerAccounts: []
-			});
+			const result = await dataContext.gameClient.runGame2Async(runGameRequest2);
 
 			saveStateToStorage(state);
 
 			if (!result.isSuccess) {
-				//appDispatch(userErrorChanged(GameErrorsHelper.getMessage(result.error.code)));
-				appDispatch(userErrorChanged(GameErrorsHelper.getMessage(result.errorType)));
+				appDispatch(userErrorChanged(GameErrorsHelper.getMessage(result.error.code)));
 			} else {
 				appDispatch(passwordChanged(gameSettings.networkGamePassword));
-				//dispatch(joinGame(result.response.hostUri, result.response.gameId, effectiveUserName, role, null, appDispatch, false, authorizationMode));
-				dispatch(joinGame(result.hostUri, result.gameId, effectiveUserName, role, null, appDispatch, false, authorizationMode));
+
+				dispatch(joinGame(
+					result.response.hostUri,
+					result.response.gameId,
+					effectiveUserName,
+					role,
+					null,
+					appDispatch,
+					false,
+					authorizationMode,
+				));
 			}
 		} catch (error) {
 			const userError = getErrorMessage(error);
