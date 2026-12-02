@@ -8,6 +8,7 @@ export interface PackageData {
 	type: PackageType;
 	name: string;
 	data: File | null;
+	files: File[];
 	id: string | null;
 	uri: string | null;
 }
@@ -33,6 +34,7 @@ const initialState: GameState = {
 		type: PackageType.Random,
 		name: '',
 		data: null,
+		files: [],
 		id: null,
 		uri: null,
 	},
@@ -59,19 +61,30 @@ export const gameSlice = createSlice({
 		},
 		setPackageType: (state: GameState, action: PayloadAction<PackageType>) => {
 			state.package.type = action.payload;
+			if (action.payload !== PackageType.Folder) {
+				state.package.files = [];
+			}
 		},
 		setPackageData: (state: GameState, action: PayloadAction<{ name: string, data: File | null }>) => {
 			state.package.name = action.payload.name;
 			state.package.data = action.payload.data;
 		},
+		setPackageFolder: (state: GameState, action: PayloadAction<{ name: string, files: File[] }>) => {
+			state.package.type = PackageType.Folder;
+			state.package.name = action.payload.name;
+			state.package.data = null;
+			state.package.files = action.payload.files;
+		},
 		setPackageLibrary: (state: GameState, action: PayloadAction<{ name: string, id: string, uri: string }>) => {
 			state.package.type = PackageType.SIStorage;
+			state.package.files = [];
 			state.package.name = action.payload.name;
 			state.package.id = action.payload.id;
 			state.package.uri = action.payload.uri;
 		},
 		setPackageHostManaged: (state: GameState, action: PayloadAction<{ name: string, id: string, uri: string }>) => {
 			state.package.type = PackageType.HostManaged;
+			state.package.files = [];
 			state.package.name = action.payload.name;
 			state.package.id = action.payload.id;
 			state.package.uri = action.payload.uri;
@@ -104,6 +117,7 @@ export const {
 	setVoiceChat,
 	setPackageType,
 	setPackageData,
+	setPackageFolder,
 	setPackageLibrary,
 	setPackageHostManaged,
 	setType,

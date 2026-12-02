@@ -11,6 +11,7 @@ import './PackageSources.scss';
 interface PackageSourcesProps {
 	setIsSIStorageOpen: (isOpen: boolean, storageIndex: number) => void;
 	onFilePackageSelected: () => void;
+	onFolderPackageSelected: () => void;
 }
 
 export default function PackageSources(props: PackageSourcesProps): JSX.Element {
@@ -25,6 +26,7 @@ export default function PackageSources(props: PackageSourcesProps): JSX.Element 
 	return <ul className='packageSources'>
 		<li onClick={onRandomThemesSelected}>{localization.randomThemes}</li>
 		<li onClick={props.onFilePackageSelected}>{`${localization.file}…`}</li>
+		<li onClick={props.onFolderPackageSelected}>{`${localization.packageFolder}…`}</li>
 
 		{siPackages.storages.map((storage, index) => <li key={index} onClick={() => props.setIsSIStorageOpen(true, index)}>{`${storage.name}…`}</li>)}
 

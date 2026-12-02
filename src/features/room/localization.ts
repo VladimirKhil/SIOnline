@@ -17,6 +17,9 @@ const roomLocalization = {
 		myRole: 'My role',
 		new: 'New',
 		nofalsestart: 'without false starts',
+		packageFolder: 'Random from folder',
+		packageFolderEmpty: 'No .siq packages found in the selected folder.',
+		packageFolderUnsupported: 'Folder selection is not supported by this browser.',
 		packageFileWarning: `By uploading a package to the server, you confirm that you are the package author or have rights to upload it.
 Package authors are responsible for package content. The package will be automatically deleted from the server after the game ends`,
 		passwordRequired: 'Password is required to enter',
@@ -86,6 +89,9 @@ Package authors are responsible for package content. The package will be automat
 		myRole: 'Моя роль',
 		new: 'Новая',
 		nofalsestart: 'без фальстартов',
+		packageFolder: 'Случайный пакет из папки',
+		packageFolderEmpty: 'В выбранной папке не найдены пакеты .siq.',
+		packageFolderUnsupported: 'Этот браузер не поддерживает выбор папки.',
 		packageFileWarning: `Загружая пакет на сервер, вы подтверждаете, что являетесь автором пакета или имеете права на его загрузку.
 Авторы пакетов несут ответственность за содержимое пакетов. Пакет будет автоматически удалён с сервера после окончания игры`,
 		passwordRequired: 'Требуется пароль для входа',
@@ -155,6 +161,9 @@ Package authors are responsible for package content. The package will be automat
 		myRole: 'Moja uloga',
 		new: 'Nove',
 		nofalsestart: 'bez lažnih početaka',
+		packageFolder: 'Nasumični paket iz fascikle',
+		packageFolderEmpty: 'U izabranoj fascikli nema .siq paketa.',
+		packageFolderUnsupported: 'Ovaj pregledač ne podržava izbor fascikle.',
 		packageFileWarning: `Otpremanjem paketa na server, potvrđujete da ste autor paketa ili imate prava na njegovo otpremanje.
 Autori paketa odgovorni su za sadržaj paketa. Paket će biti automatski obrisan sa servera nakon završetka igre`,
 		passwordRequired: 'Potrebna je lozinka za ulazak',
@@ -224,6 +233,9 @@ Autori paketa odgovorni su za sadržaj paketa. Paket će biti automatski obrisan
 		myRole: 'Mening rolim',
 		new: 'Yangi',
 		nofalsestart: 'falstartsiz',
+		packageFolder: 'Jilddan tasodifiy paket',
+		packageFolderEmpty: 'Tanlangan jildda .siq paketlar topilmadi.',
+		packageFolderUnsupported: 'Bu brauzer jild tanlashni qo‘llab-quvvatlamaydi.',
 		packageFileWarning: `Paketni serverga yuklab, uning muallifi ekaningizni yoki uni yuklashga haqqingiz borligini tasdiqlaysiz.
 Paketlar mazmuni uchun ularning mualliflari mas’uldir. O‘yin yakunlangach, paket serverdan avtomatik tarzda o‘chirib yuboriladi.`,
 		passwordRequired: 'Kirish uchun o‘ron talab qilinadi',
@@ -293,6 +305,9 @@ Paketlar mazmuni uchun ularning mualliflari mas’uldir. O‘yin yakunlangach, p
 		myRole: 'Mi rol',
 		new: 'Nuevo',
 		nofalsestart: 'sin falsos comienzos',
+		packageFolder: 'Paquete aleatorio de una carpeta',
+		packageFolderEmpty: 'No se encontraron paquetes .siq en la carpeta seleccionada.',
+		packageFolderUnsupported: 'Este navegador no permite seleccionar carpetas.',
 		packageFileWarning: `Al subir un paquete al servidor, confirmas que eres el autor del paquete o tienes derechos para subirlo.
 Los autores de los paquetes son responsables del contenido del paquete. El paquete se eliminará automáticamente del servidor después de que finalice el juego`,
 		passwordRequired: 'Se requiere contraseña para entrar',

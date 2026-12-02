@@ -4,6 +4,7 @@ import { useAppDispatch, useAppSelector } from '../../../state/hooks';
 
 import { setName,
 	setPackageData,
+	setPackageFolder,
 	setPackageType,
 	setPassword,
 	setPlayersCount,
@@ -56,12 +57,39 @@ export function RoomOptions(props: RoomOptionsProps) {
 	const isOralGame = useAppSelector(state => state.settings.appSettings.oral);
 	const maxPackageSizeMb = useAppSelector(state => state.common.maxPackageSizeMb);
 	const childRef = React.useRef<HTMLInputElement>(null);
+	const folderRef = React.useRef<HTMLInputElement | null>(null);
 	const appDispatch = useAppDispatch();
 
 	const onFilePackageSelected = () => {
 		if (childRef.current) {
 			childRef.current.click();
 		}
+	};
+
+	const onFolderPackageSelected = () => {
+		if (!folderRef.current || !('webkitdirectory' in folderRef.current)) {
+			appDispatch(userErrorChanged(localization.packageFolderUnsupported));
+			return;
+		}
+
+		folderRef.current.click();
+	};
+
+	const onFolderChanged = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const files = Array.from(e.target.files ?? []);
+		e.target.value = '';
+
+		if (files.length === 0) {
+			return;
+		}
+
+		const packages = files.filter(file => file.name.toLowerCase().endsWith('.siq'));
+		if (packages.length === 0) {
+			appDispatch(userErrorChanged(localization.packageFolderEmpty));
+			return;
+		}
+
+		appDispatch(setPackageFolder({ name: files[0].webkitRelativePath.split('/')[0], files: packages }));
 	};
 
 	const onGameNameChanged = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -179,6 +207,7 @@ export function RoomOptions(props: RoomOptionsProps) {
 						<PackageSources
 							setIsSIStorageOpen={props.setIsSIStorageOpen}
 							onFilePackageSelected={onFilePackageSelected}
+							onFolderPackageSelected={onFolderPackageSelected}
 						/>
 					}
 					title={localization.select}
@@ -195,7 +224,17 @@ export function RoomOptions(props: RoomOptionsProps) {
 					onGamePackageTypeChanged={(type) => appDispatch(setPackageType(type))}
 					onGamePackageDataChanged={onGamePackageDataChanged} />
 
-				{game.package.type === PackageType.File
+				<input
+					aria-label='Game package folder'
+					ref={(input) => {
+						folderRef.current = input;
+						input?.setAttribute('webkitdirectory', '');
+					}}
+					type="file"
+					multiple
+					onChange={onFolderChanged} />
+
+				{game.package.type === PackageType.File || game.package.type === PackageType.Folder
 					? <AutoSizedText className='packageFileWarning' maxFontSize={16}>{localization.packageFileWarning}</AutoSizedText>
 					: null}
 			</div>

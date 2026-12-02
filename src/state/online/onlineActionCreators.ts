@@ -409,6 +409,21 @@ async function getPackageInfoAsync(state: State, game: GameState, dataContext: D
 			const packageInfo = await uploadPackageAsync2(contentClient, game.package.data, null, dispatch);
 			return packageInfo;
 
+		case PackageType.Folder: {
+			const files = game.package.files;
+			if (!files.length) {
+				throw new Error(localization.packageFolderEmpty);
+			}
+
+			const file = files[Math.floor(Math.random() * files.length)];
+			if (file.size > state.common.maxPackageSizeMb * 1024 * 1024) {
+				throw new Error(`${localization.packageIsTooBig} (${state.common.maxPackageSizeMb} MB)`);
+			}
+
+			const folderContentClient = selectContentClientBySharding(dataContext.contentClients, { ...game.package, data: file });
+			return uploadPackageAsync2(folderContentClient, file, null, dispatch);
+		}
+
 		case PackageType.SIStorage:
 			if (!game.package.uri) {
 				throw new Error('Package uri not found');

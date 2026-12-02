@@ -3,6 +3,7 @@ const enum PackageType {
 	File,
 	SIStorage,
 	HostManaged,
+	Folder,
 }
 
 export default PackageType;
