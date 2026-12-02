@@ -666,7 +666,7 @@ const createNewGame: ActionCreator<ThunkAction<void, State, DataContext, Action>
 					questionWithButtonPenalty: gameSettings.appSettings.questionWithButtonPenalty,
 					questionForYourselfPenalty: gameSettings.appSettings.questionForYourselfPenalty,
 					questionForAllPenalty: gameSettings.appSettings.questionForAllPenalty,
-					validateEqualAnswersSeparately: false,
+					validateEqualAnswersSeparately: gameSettings.appSettings.validateEqualAnswersSeparately,
 					questionForYourselfFactor: gameSettings.appSettings.questionForYourselfFactor,
 					buttonPressMode: gameSettings.appSettings.buttonPressMode,
 					buttonsAcceptInterval: gameSettings.appSettings.timeSettings.buttonsAccepting,
