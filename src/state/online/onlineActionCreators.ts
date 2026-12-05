@@ -658,7 +658,7 @@ const createNewGame: ActionCreator<ThunkAction<void, State, DataContext, Action>
 					partialText: gameSettings.appSettings.partialText,
 					partialImages: gameSettings.appSettings.partialImages,
 					hideImageOnAnswerAndPause: false,
-					playAllThemesInThemesRemovalRound: false,
+					playAllThemesInThemesRemovalRound: gameSettings.appSettings.playAllQuestionsInFinalRound,
 					allowEveryoneToPlayHiddenStakes: gameSettings.appSettings.allowEveryoneToPlayHiddenStakes,
 					oral: gameSettings.appSettings.oral,
 					oralPlayersActions: gameSettings.appSettings.oralPlayersActions,
