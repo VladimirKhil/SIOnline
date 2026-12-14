@@ -172,6 +172,10 @@ function processMessage(controller: ClientController, payload: any, appDispatch:
 			controller.onOptionChanged('ReadingSpeed', payload.readingSpeed, '');
 			break;
 
+		case 'setManaged': // non-SIHost compatible API
+			controller.onOptionChanged('Managed', payload.isManaged.toString(), '');
+			break;
+
 		case 'replic':
 			controller.onReplic(payload.personCode, payload.text);
 			break;
