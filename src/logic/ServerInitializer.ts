@@ -79,11 +79,26 @@ async function uploadAvatarAsync(appDispatch: AppDispatch, dataContext: DataCont
 	}
 }
 
-async function loadHostInfoAsync(appDispatch: AppDispatch, dataContext: DataContext, culture: string) {
-	const [hostInfo, computerAccounts] = await Promise.all([
+async function loadHostInfoAsync(appDispatch: AppDispatch, dataContext: DataContext, culture: string, useProxy: boolean) {
+	const loadInfo = () => Promise.all([
 		dataContext.gameClient.getGameHostInfoAsync(culture),
 		dataContext.gameClient.getComputerAccountsAsync(culture)
 	]);
+
+	let hostInfo: Awaited<ReturnType<typeof dataContext.gameClient.getGameHostInfoAsync>>;
+	let computerAccounts: string[];
+
+	try {
+		[hostInfo, computerAccounts] = await loadInfo();
+	} catch (error) {
+		if (!useProxy) {
+			throw error;
+		}
+
+		console.warn('Failed to load server info via proxy, falling back to original: ' + getErrorMessage(error));
+		dataContext.gameClient.setServerUri(dataContext.serverUri);
+		[hostInfo, computerAccounts] = await loadInfo();
+	}
 
 	// eslint-disable-next-line no-param-reassign
 	dataContext.contentUris = hostInfo.contentPublicBaseUrls;
@@ -174,7 +189,6 @@ async function loadServerInfoAsync(
 			const { uri, proxyUri: serverProxyUri } = await getServerInfo(serverDiscoveryUri);
 			dataContext.serverUri = uri;
 			dataContext.proxyUri = serverProxyUri;
-			dataContext.gameClient.setServerUri(uri);
 			appDispatch(setProxyAvailable(!!serverProxyUri));
 		} catch (error) {
 			console.error('Failed to fetch server info: ' + getErrorMessage(error));
@@ -184,7 +198,9 @@ async function loadServerInfoAsync(
 	// Empty dataContext.serverUri URI could also be fine (means window uri)
 
 	const requestCulture = getFullCulture(state);
+	const useProxy = state.settings.useProxy2 && !!dataContext.proxyUri && dataContext.proxyUri !== dataContext.serverUri;
+	dataContext.gameClient.setServerUri(useProxy && dataContext.proxyUri ? dataContext.proxyUri : dataContext.serverUri);
 
-	await loadHostInfoAsync(appDispatch, dataContext, requestCulture);
+	await loadHostInfoAsync(appDispatch, dataContext, requestCulture, useProxy);
 	await uploadAvatarAsync(appDispatch, dataContext);
 }
