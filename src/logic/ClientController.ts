@@ -1798,7 +1798,7 @@ export default class ClientController implements IClientController {
 		this.initQuestion();
 		this.appDispatch(showObject({ header: theme.name, text: questionPrice, hint: '', large: true, animate: false }));
 		this.appDispatch(captionChanged(`${theme.name}, ${questionPrice}`));
-		this.dispatch(roomActionCreators.currentPriceChanged(questionPrice));
+		this.dispatch(roomActionCreators.currentPriceChanged(Number(questionPrice)));
 	}
 
 	onTimerMaximumChanged(timerIndex: number, maximum: number) {
