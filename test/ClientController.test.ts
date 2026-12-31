@@ -699,8 +699,10 @@ describe('ClientController - Question Flow', () => {
 	});
 
 	describe('onQuestion', () => {
-		it('should start question with price', () => {
-			controller.onQuestion('100');
+		it.each(['100', '0'])('should store the question price %s as a number', (price) => {
+			controller.onQuestion(price);
+
+			expect(mockDispatch).toHaveBeenCalledWith({ type: 'CURRENT_PRICE_CHANGED', currentPrice: Number(price) });
 
 			expect(mockAppDispatch).toHaveBeenCalled();
 			const actions = dispatchedActions.map(a => a.type);
